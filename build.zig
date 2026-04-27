@@ -1,0 +1,12 @@
+const std = @import("std");
+
+pub fn build(b: *std.Build) void {
+    const optimize = b.standardOptimizeOption(.{});
+    const target = b.standardTargetOptions(.{});
+
+    _ = b.addModule("root", .{
+        .root_source_file = b.path("root.zig"),
+        .optimize = optimize,
+        .target = target,
+    });
+}
